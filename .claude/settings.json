@@ -1,13 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "Bash(pip install:*)",
-      "Bash(python -m pytest:*)",
-      "Bash(curl:*)",
-      "Bash(ls:*)",
-      "Bash(python *)",
-      "Bash(python3*)",
-      "Bash(sqlite3:*)"
+      "Read",
+      "Write",
+      "Edit",
+      "Bash(*)",
+      "Grep",
+      "Glob",
+      "Task",
+      "WebFetch",
+      "WebSearch"
     ]
   },
   "hooks": {

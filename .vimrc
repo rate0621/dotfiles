@@ -25,6 +25,7 @@ endif
 set expandtab
 
 set mouse=
+set showbreak=
 
 " カラースキーム
 set background=dark
