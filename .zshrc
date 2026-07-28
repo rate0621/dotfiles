@@ -127,3 +127,23 @@ alias codex='script -q /dev/null codex'
 
 export TERM=xterm-256color
 export PATH="$HOME/.local/bin:$PATH"
+
+# pbcopy/pbpasteのリダイレクト方向ミス防止
+function _safe_accept_line() {
+  if [[ "$BUFFER" == *pbcopy*">"* ]]; then
+    echo ""
+    print -P "%F{red}[警告] pbcopy > はファイルを空にします。pbcopy < の間違いではないですか？%f"
+    BUFFER=""
+    zle reset-prompt
+    return
+  fi
+  if [[ "$BUFFER" == *pbpaste*"<"* ]]; then
+    echo ""
+    print -P "%F{red}[警告] pbpaste < は意味がありません。pbpaste > の間違いではないですか？%f"
+    BUFFER=""
+    zle reset-prompt
+    return
+  fi
+  zle .accept-line
+}
+zle -N accept-line _safe_accept_line
