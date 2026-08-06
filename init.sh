@@ -53,9 +53,25 @@ fi
 # ----------------------------------------
 # oh-my-zsh
 # ----------------------------------------
-if [ ! -d ~/.oh-my-zsh ]; then
+# ディレクトリの有無ではなく本体スクリプトの有無で判定する
+# （壊れたシンボリックリンクや中身が空のディレクトリを「インストール済み」と
+#   誤判定しないため）
+if [ ! -f ~/.oh-my-zsh/oh-my-zsh.sh ]; then
+    # 中途半端に残った ~/.oh-my-zsh があるとインストーラが失敗するので退避する
+    if [ -L ~/.oh-my-zsh ]; then
+        echo "  壊れた ~/.oh-my-zsh のリンクを削除します"
+        rm ~/.oh-my-zsh
+    elif [ -e ~/.oh-my-zsh ]; then
+        echo "  不完全な ~/.oh-my-zsh を ~/.oh-my-zsh.bak へ退避します"
+        rm -rf ~/.oh-my-zsh.bak
+        mv ~/.oh-my-zsh ~/.oh-my-zsh.bak
+    fi
+
     echo "oh-my-zshをインストールしています..."
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+    # KEEP_ZSHRC: インストーラに .zshrc を書き換えさせない（dotfilesのリンクを守る）
+    # RUNZSH/CHSH: インストール後のzsh起動とログインシェル変更を抑止する
+    KEEP_ZSHRC=yes RUNZSH=no CHSH=no \
+        sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 else
     echo "oh-my-zsh: インストール済み"
 fi
@@ -87,11 +103,20 @@ ln -sf "$DOTFILES_DIR/.zprofile" ~/.zprofile
 ln -sf "$DOTFILES_DIR/.zshrc" ~/.zshrc
 ln -sf "$DOTFILES_DIR/.tmux.conf" ~/.tmux.conf
 
-# neovim設定
-mkdir -p ~/.config/nvim
-ln -sf "$DOTFILES_DIR/.config/nvim/init.vim" ~/.config/nvim/init.vim
+echo "  .vimrc, .vim, .zprofile, .zshrc, .tmux.conf: リンク完了"
 
-echo "  .vimrc, .vim, .zprofile, .zshrc, .tmux.conf, nvim/init.vim: リンク完了"
+# ----------------------------------------
+# neovim設定
+# ----------------------------------------
+# init.lua と init.vim が同居すると nvim が E5422 で起動しないため、
+# 既に init.lua（kickstart.nvim など）がある環境では init.vim を張らない
+mkdir -p ~/.config/nvim
+if [ -f ~/.config/nvim/init.lua ]; then
+    echo "  nvim: init.lua が存在するため init.vim のリンクをスキップしました"
+else
+    ln -sf "$DOTFILES_DIR/.config/nvim/init.vim" ~/.config/nvim/init.vim
+    echo "  nvim/init.vim: リンク完了"
+fi
 
 # ----------------------------------------
 # Karabiner-Elements設定
