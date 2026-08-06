@@ -148,8 +148,10 @@ function _safe_accept_line() {
 }
 zle -N accept-line _safe_accept_line
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/i.reito.ebina/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/i.reito.ebina/google-cloud-sdk/path.zsh.inc'; fi
+# Google Cloud SDKのPATH設定
+# （インストーラは絶対パスを書き込むが、他マシンでも使えるよう$HOMEにしている。
+#   シングルクォートだと変数が展開されないためダブルクォートを使うこと）
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
 
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/i.reito.ebina/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/i.reito.ebina/google-cloud-sdk/completion.zsh.inc'; fi
+# gcloudのコマンド補完
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
