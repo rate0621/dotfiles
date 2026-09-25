@@ -5,6 +5,9 @@
 .netrwhist
 .oh-my-zsh/
 
+# Claude Codeが自動同期する組み込みスキルのキャッシュ（環境ごとに再生成される）
+.claude/skills/synced/
+
 # 機密情報
 .claude/settings.local.json
 .env
