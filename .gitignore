@@ -7,6 +7,8 @@
 
 # Claude Codeが自動同期する組み込みスキルのキャッシュ（環境ごとに再生成される）
 .claude/skills/synced/
+# Claude Codeが無効化/削除した組み込みスキルの退避先（ゴミ箱）
+.claude/skills/.trash/
 
 # 機密情報
 .claude/settings.local.json
